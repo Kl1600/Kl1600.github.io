@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KL · développeur</title>
-<meta name="description" content="KL, développeur. Web, logiciels, bots, scripts, API.">
+<title>Mayol · développeur</title>
+<meta name="description" content="Mayol, développeur. Web, logiciels, bots, scripts, API.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Geist+Mono:wght@400&display=swap">
 <style>
@@ -202,11 +202,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
 </style>
 </head>
 <body>
-<div class="boot" id="boot" aria-hidden="true"><div class="w"><div class="r2"><span id="bootT">accrochage du tableau</span><span id="bootN">0</span></div><div class="ln"><i id="bootL"></i></div><div class="r2"><span>kl@atelier</span><span>v1.0</span></div></div></div>
+<div class="boot" id="boot" aria-hidden="true"><div class="w"><div class="r2"><span id="bootT">accrochage du tableau</span><span id="bootN">0</span></div><div class="ln"><i id="bootL"></i></div><div class="r2"><span>mayol@atelier</span><span>v1.0</span></div></div></div>
 
 <header class="bar" id="bar">
   <div class="in">
-    <div class="l"><a class="me" href="#top">KL</a><span class="up role">Développeur</span></div>
+    <div class="l"><a class="me" href="#top">Mayol</a><span class="up role">Développeur</span></div>
     <nav class="up"><a href="#projets">projets,</a><a href="#salut">à propos,</a><a href="#contact">contact</a><button type="button" class="hide-m" data-console>&nbsp;· console</button></nav>
   </div>
 </header>
@@ -229,8 +229,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
 <section class="sec" id="salut">
   <div class="hello">
     <div class="rv-l">
-      <h2 class="cond"><span class="line"><span>Salut.</span></span><span class="line"><span>Moi c'est KL</span></span></h2>
-      <div class="sig">KL, alias Kl1600</div>
+      <h2 class="cond"><span class="line"><span>Salut.</span></span><span class="line"><span>Moi c'est Mayol</span></span></h2>
+      <div class="sig">Mayol, alias Kl1600</div>
     </div>
     <div class="rv">
       <p>Je développe dans tous les domaines.</p>
@@ -239,7 +239,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
     </div>
   </div>
   <div class="joke rv">
-    <div><div class="cond">Juste deux lettres</div><div class="serif">plus rapide à taper</div></div>
+    <div><div class="cond">Cinq lettres</div><div class="serif">une de moins que mon pseudo</div></div>
     <svg viewBox="0 0 70 50" fill="none" aria-hidden="true"><path d="M4 44C18 40 40 30 52 10M52 10l-10 3M52 10l1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </div>
 </section>
@@ -285,7 +285,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
 
 <div class="panel" id="console" role="dialog" aria-modal="true" aria-label="Console">
   <button class="x" type="button" data-close>fermer [esc]</button>
-  <div class="box"><div class="term"><div class="top"><span>kl@atelier: ~</span><span>tape help</span></div><div class="out" id="tout"><pre id="term"></pre><form id="tform" autocomplete="off"><span class="p">$</span><input id="tin" aria-label="Commande" spellcheck="false" autocapitalize="off"></form></div></div></div>
+  <div class="box"><div class="term"><div class="top"><span>mayol@atelier: ~</span><span>tape help</span></div><div class="out" id="tout"><pre id="term"></pre><form id="tform" autocomplete="off"><span class="p">$</span><input id="tin" aria-label="Commande" spellcheck="false" autocapitalize="off"></form></div></div></div>
 </div>
 
 <script>
@@ -409,7 +409,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
   const cmds = {
     help: () => [L('commandes', 'd'), '  ls           les projets', '  cat <nom>    le détail d\'un projet', '  open <nom>   ouvrir sa fiche', '  whoami       qui je suis', '  contact      me joindre', '  clear        vider', '  exit         fermer'].join('\n'),
     ls: () => P.map(p => esc(p.id) + '/').join('  '),
-    whoami: () => 'kl. développeur & bidouilleur. un peu de tout.',
+    whoami: () => 'mayol. développeur & bidouilleur. un peu de tout.',
     contact: () => { setTimeout(() => { closeC(); contact.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 400); return 'discord : __kl00__ · je t\'emmène en bas…'; },
     sudo: () => L('non.', 'd'),
     exit: () => { setTimeout(closeC, 200); return L('à plus.', 'd'); }
