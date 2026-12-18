@@ -81,6 +81,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .proj p{color:var(--soft);font-size:16px;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font:12.5px var(--mono);color:var(--soft);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.grid .proj:last-child:nth-child(odd){grid-column:1/-1}
+.tag.lk{color:var(--acc);border-color:rgba(255,138,69,.4)}
 .st{font:500 12px var(--sans);color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
 
 /* chiffres */
@@ -145,7 +147,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="wrap">
     <div class="label rv">Développeur · alias Kl1600</div>
     <h1 class="cond rv">Développeur <span class="serif">&amp;</span><br>bidouilleur</h1>
-    <p class="rv">Je développe un peu de tout : web, logiciels, bots, scripts, API. Si ça se code, ça m'intéresse.</p>
+    <p class="rv">Je développe un peu de tout : web, logiciels, bots, scripts FiveM, API. Si ça se code, ça m'intéresse.</p>
     <div class="acts rv"><a class="btn full" href="#projets">Voir les projets</a><a class="btn" href="#contact">Me contacter</a></div>
   </div>
   <div class="credit">Bruegel l'Ancien, La Chute des anges rebelles, 1562</div>
@@ -183,7 +185,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="sec contact" id="contact">
   <div class="wrap">
     <h2 class="cond rv">On en parle ?</h2>
-    <p class="rv">Un site, un logiciel, un bot, une API… ou juste un script qui ne marche pas. Écris-moi sur Discord.</p>
+    <p class="rv">Un site, un logiciel, un bot, une API, des scripts FiveM… ou juste un script FiveM qui ne marche pas. Écris-moi sur Discord.</p>
     <div class="acts rv">
       <button class="btn full" type="button" id="copy">Discord : __kl00__</button>
       <a class="btn" href="https://github.com/Kl1600" target="_blank" rel="noopener">GitHub ↗</a>
@@ -215,6 +217,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       s: ['Rust', 'Axum', 'SQLite', 'React', 'TypeScript', 'Tauri', 'Docker'], u: 'https://github.com/Kl1600/SaaS-POP-UEFN' },
     { id: 'pop-fivem', t: 'POP FiveM', st: 'En cours', d: "38 scripts pour serveurs RP, traduits en 10 langues. Compatibles ESX, QBCore, Qbox et standalone.",
       s: ['Lua', 'FiveM', 'ESX', 'QBCore', 'Qbox'], u: 'https://github.com/Kl1600/pop-fivem' },
+    { id: 'takedown', t: 'Serveur FiveM Takedown', st: 'Avec un associé', d: "Un serveur FiveM de course-poursuite, monté et développé à deux.",
+      s: ['FiveM', 'Course-poursuite'], u: 'https://discord.gg/RJE2YaBWt', lk: 'Rejoindre le Discord' },
     { id: 'bot-takedown', t: 'Bot Takedown', d: "Le bot Discord du serveur Takedown : commandes, permissions, base de données, transcriptions et plusieurs langues.",
       s: ['JavaScript', 'Node', 'discord.js'], u: 'https://github.com/Kl1600/BOT-TAKEDOWN' },
     { id: 'console-cloud', t: 'Cloud Manager', d: "Un outil en ligne de commande pour gérer des comptes, des images sur Cloudinary et des données dans GitHub, avec une API REST par-dessus.",
@@ -230,7 +234,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     '<div class="top"><h3 class="cond">' + esc(p.t) + '</h3><span class="arr" aria-hidden="true">↗</span></div>' +
     (p.st ? '<span class="st">' + esc(p.st) + '</span>' : '') +
     '<p>' + esc(p.d) + '</p>' +
-    '<div class="tags">' + p.s.map(x => '<span class="tag">' + esc(x) + '</span>').join('') + '</div></a>').join('');
+    '<div class="tags">' + p.s.map(x => '<span class="tag">' + esc(x) + '</span>').join('') + (p.lk ? '<span class="tag lk">' + esc(p.lk) + ' ↗</span>' : '') + '</div></a>').join('');
 
   const N = [[38, 'scripts FiveM'], [10, 'langues par script'], [6, 'dépôts publics'], [5, 'langages utilisés au quotidien']];
   document.getElementById('stats').innerHTML = N.map(([n, w]) => '<div class="stat rv"><b data-n="' + n + '">' + n + '</b><span>' + esc(w) + '</span></div>').join('');
@@ -270,7 +274,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const L = (t, c) => c ? '<span class="' + c + '">' + esc(t) + '</span>' : esc(t);
   const print = h => { term.innerHTML += h + '\n'; tout.scrollTop = tout.scrollHeight; };
   const cmds = {
-    help: () => [L('commandes', 'd'), '  ls           les projets', '  cat <nom>    le détail d\'un projet', '  open <nom>   ouvrir son dépôt', '  whoami       qui je suis', '  contact      me joindre', '  clear        vider', '  exit         fermer'].join('\n'),
+    help: () => [L('commandes', 'd'), '  ls           les projets', '  cat <nom>    le détail d\'un projet', '  open <nom>   ouvrir son lien', '  whoami       qui je suis', '  contact      me joindre', '  clear        vider', '  exit         fermer'].join('\n'),
     ls: () => P.map(p => esc(p.id) + '/').join('  '),
     whoami: () => 'mayol. développeur & bidouilleur. un peu de tout.',
     contact: () => { setTimeout(() => { closeC(); contact.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 400); return 'discord : __kl00__ · je t\'emmène en bas…'; },
@@ -287,7 +291,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       if (i < 0) { print(L(n + ': ' + (a || '?') + ' introuvable. tape ls', 'e')); return; }
       const p = P[i];
       if (n === 'open') { window.open(p.u, '_blank', 'noopener'); print(L('ouverture de ' + p.t + '…', 'd')); return; }
-      print(esc(p.t) + '\n' + esc(p.d) + '\n' + L(p.s.join(', '), 'd') + '\n<a href="' + p.u + '" target="_blank" rel="noopener">→ dépôt</a>');
+      print(esc(p.t) + '\n' + esc(p.d) + '\n' + L(p.s.join(', '), 'd') + '\n<a href="' + p.u + '" target="_blank" rel="noopener">→ ' + (p.lk ? 'discord' : 'dépôt') + '</a>');
       return;
     }
     print(cmds[n] ? cmds[n]() : L(n + ' : commande inconnue. tape help', 'e'));
