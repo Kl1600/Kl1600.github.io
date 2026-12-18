@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayol · développeur</title>
-<meta name="description" content="Mayol, développeur. Web, logiciels, bots, scripts, API.">
+<title>KL · développeur</title>
+<meta name="description" content="KL, développeur. Web, logiciels, bots, scripts FiveM, API.">
 <meta name="theme-color" content="#141312">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="me" href="#top">Mayol</a>
+    <a class="me" href="#top">KL</a>
     <nav><a href="#projets">Projets</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><button type="button" class="hide-m" data-console>Console</button></nav>
   </div>
 </header>
@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="sec" id="apropos">
   <div class="wrap about">
     <div class="rv">
-      <h2 class="cond">Salut, moi<br>c'est Mayol</h2>
+      <h2 class="cond">Salut, moi<br>c'est KL</h2>
       <span class="serif">alias Kl1600</span>
     </div>
     <div class="txt rv">
@@ -197,14 +197,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <footer class="foot">
   <div class="wrap">
-    <span>© Mayol · 2026</span>
+    <span>© KL · 2026</span>
     <nav><button type="button" data-console>Console</button><a href="#top">Haut ↑</a></nav>
   </div>
 </footer>
 
 <div class="panel" id="console" role="dialog" aria-modal="true" aria-label="Console">
   <button class="x" type="button" data-close>Fermer [esc]</button>
-  <div class="box"><div class="term"><div class="tp"><span>mayol@atelier: ~</span><span>tape help</span></div><div class="out" id="tout"><pre id="term"></pre><form id="tform" autocomplete="off"><span class="p">$</span><input id="tin" aria-label="Commande" spellcheck="false" autocapitalize="off"></form></div></div></div>
+  <div class="box"><div class="term"><div class="tp"><span>kl@atelier: ~</span><span>tape help</span></div><div class="out" id="tout"><pre id="term"></pre><form id="tform" autocomplete="off"><span class="p">$</span><input id="tin" aria-label="Commande" spellcheck="false" autocapitalize="off"></form></div></div></div>
 </div>
 
 <script>
@@ -276,7 +276,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const cmds = {
     help: () => [L('commandes', 'd'), '  ls           les projets', '  cat <nom>    le détail d\'un projet', '  open <nom>   ouvrir son lien', '  whoami       qui je suis', '  contact      me joindre', '  clear        vider', '  exit         fermer'].join('\n'),
     ls: () => P.map(p => esc(p.id) + '/').join('  '),
-    whoami: () => 'mayol. développeur & bidouilleur. un peu de tout.',
+    whoami: () => 'kl. développeur & bidouilleur. un peu de tout.',
     contact: () => { setTimeout(() => { closeC(); contact.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 400); return 'discord : __kl00__ · je t\'emmène en bas…'; },
     sudo: () => L('non.', 'd'),
     exit: () => { setTimeout(closeC, 200); return L('à plus.', 'd'); }
